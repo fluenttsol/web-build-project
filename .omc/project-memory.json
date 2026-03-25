@@ -1,0 +1,53 @@
+{
+  "version": "1.0.0",
+  "lastScanned": 1774429692225,
+  "projectRoot": "/home/claworc/web-build-project",
+  "techStack": {
+    "languages": [],
+    "frameworks": [],
+    "packageManager": null,
+    "runtime": null
+  },
+  "build": {
+    "buildCommand": null,
+    "testCommand": null,
+    "lintCommand": null,
+    "devCommand": null,
+    "scripts": {}
+  },
+  "conventions": {
+    "namingStyle": null,
+    "importStyle": null,
+    "testPattern": null,
+    "fileOrganization": null
+  },
+  "structure": {
+    "isMonorepo": false,
+    "workspaces": [],
+    "mainDirectories": [],
+    "gitBranches": null
+  },
+  "customNotes": [],
+  "directoryMap": {},
+  "hotPaths": [
+    {
+      "path": "DEVELOPMENT_PLAN.md",
+      "accessCount": 2,
+      "lastAccessed": 1774429771923,
+      "type": "file"
+    },
+    {
+      "path": "PLAN.md",
+      "accessCount": 1,
+      "lastAccessed": 1774429698691,
+      "type": "file"
+    },
+    {
+      "path": "CLAUDE_TEAM_PROMPT.md",
+      "accessCount": 1,
+      "lastAccessed": 1774429699501,
+      "type": "file"
+    }
+  ],
+  "userDirectives": []
+}
