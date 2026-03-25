@@ -1,0 +1,568 @@
+/* ─── Reset ─────────────────────────────────────────────────────────────── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ─── Custom Properties ──────────────────────────────────────────────────── */
+
+:root {
+  --color-fg: #000;
+  --color-bg: #fff;
+  --color-muted: #999;
+  --color-rule: #e8e8e8;
+  --color-placeholder: #ebebeb;
+
+  --font: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-size-base: 12px;
+  --font-size-sm: 11px;
+  --font-size-num: 25px;
+
+  --header-height: 44px;
+  --strip-height: 44px;
+  --num-col: 96px;
+  --card-gap: 2px;
+
+  --transition: 0.2s ease;
+}
+
+/* ─── Base ───────────────────────────────────────────────────────────────── */
+
+html {
+  font-family: var(--font);
+  font-size: var(--font-size-base);
+  color: var(--color-fg);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  overflow: auto;
+}
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ─── Header ─────────────────────────────────────────────────────────────── */
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: var(--header-height);
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-rule);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 24px;
+}
+
+.site-name {
+  text-decoration: none;
+  color: var(--color-fg);
+  font-size: var(--font-size-sm);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  margin-right: auto;
+}
+
+.filter-nav {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.filter-btn {
+  font-size: var(--font-size-sm);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  transition: color var(--transition);
+  padding-bottom: 1px;
+  border-bottom: 1px solid transparent;
+}
+
+.filter-btn:hover {
+  color: var(--color-fg);
+}
+
+.filter-btn.active {
+  color: var(--color-fg);
+  border-bottom-color: var(--color-fg);
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  width: 22px;
+  padding: 4px 0;
+}
+
+.nav-toggle span {
+  display: block;
+  height: 1px;
+  background: var(--color-fg);
+}
+
+/* ─── Main Canvas ────────────────────────────────────────────────────────── */
+
+#main-canvas {
+  padding-top: var(--header-height);
+}
+
+/* ─── Project Grid (5-column CSS grid) ──────────────────────────────────── */
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--card-gap);
+}
+
+/* ─── Project Card ───────────────────────────────────────────────────────── */
+
+.project-card {
+  position: relative;
+  cursor: pointer;
+}
+
+.project-card[aria-hidden="true"] {
+  display: none;
+}
+
+/* Figure number — subtle overlay at bottom-left of image */
+.card-num {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  font-size: var(--font-size-sm);
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.7);
+  letter-spacing: 0.06em;
+  pointer-events: none;
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+  z-index: 1;
+}
+
+/* Image block */
+.card-image-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background: var(--color-placeholder);
+  overflow: hidden;
+  transition: opacity var(--transition);
+}
+
+.card-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.project-card:hover .card-image-wrap {
+  opacity: 0.88;
+}
+
+/* Metadata overlay — hidden until hover */
+.card-meta {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 28px 8px 8px;
+  background: linear-gradient(to top, rgba(0,0,0,0.58) 0%, transparent 100%);
+  opacity: 0;
+  transition: opacity var(--transition);
+  pointer-events: none;
+}
+
+.project-card:hover .card-meta {
+  opacity: 1;
+}
+
+.project-card:hover .card-num {
+  opacity: 0;
+}
+
+.card-id {
+  font-size: var(--font-size-sm);
+  color: rgba(255,255,255,0.65);
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.card-title {
+  font-size: var(--font-size-sm);
+  color: rgba(255,255,255,0.9);
+  letter-spacing: 0.01em;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-year {
+  font-size: var(--font-size-sm);
+  color: rgba(255,255,255,0.65);
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Mobile: no hover available — always show overlay, hide redundant card-num */
+@media (hover: none) {
+  .card-meta {
+    opacity: 1;
+  }
+
+  .card-num {
+    display: none;
+  }
+}
+
+/* ─── Index Strip ─────────────────────────────────────────────────────────── */
+
+.index-strip {
+  display: none;
+}
+
+.index-num {
+  flex-shrink: 0;
+  font-size: var(--font-size-sm);
+  letter-spacing: 0.06em;
+  color: var(--color-muted);
+  cursor: pointer;
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+  transition: color var(--transition), border-color var(--transition);
+  position: relative;
+  font-variant-numeric: tabular-nums;
+}
+
+/* tick mark above each number */
+.index-num::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+  height: 6px;
+  background: var(--color-rule);
+  transition: background var(--transition);
+}
+
+.index-num:hover {
+  color: var(--color-fg);
+}
+
+.index-num.active {
+  color: var(--color-fg);
+  border-bottom-color: var(--color-fg);
+}
+
+.index-num.active::before {
+  background: var(--color-fg);
+}
+
+.index-num[aria-hidden="true"] {
+  display: none;
+}
+
+/* ─── Modal Overlay ──────────────────────────────────────────────────────── */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.94);
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition);
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ─── Modal ──────────────────────────────────────────────────────────────── */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 210;
+  display: flex;
+  align-items: stretch;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition);
+}
+
+.modal.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal:not(.visible) {
+  display: none;
+}
+
+.modal.visible {
+  display: flex;
+}
+
+.modal-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
+  font-size: 16px;
+  color: #fff;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.5;
+  transition: opacity var(--transition);
+}
+
+.modal-close:hover {
+  opacity: 1;
+}
+
+.modal-inner {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+/* ─── Modal Image Panel ──────────────────────────────────────────────────── */
+
+.modal-image-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  background: #0a0a0a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.modal-image {
+  max-width: 100%;
+  max-height: 100vh;
+  object-fit: contain;
+  display: block;
+  transition: opacity 0.15s ease;
+}
+
+.modal-prev,
+.modal-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #fff;
+  font-size: 18px;
+  padding: 24px;
+  opacity: 0.3;
+  transition: opacity var(--transition);
+  z-index: 5;
+}
+
+.modal-prev { left: 0; }
+.modal-next { right: 0; }
+
+.modal-prev:hover,
+.modal-next:hover { opacity: 1; }
+
+.modal-prev:disabled,
+.modal-next:disabled {
+  opacity: 0.1;
+  cursor: default;
+}
+
+.modal-image-counter {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: var(--font-size-sm);
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── Modal Info Panel ───────────────────────────────────────────────────── */
+
+.modal-info {
+  width: 260px;
+  flex-shrink: 0;
+  background: var(--color-bg);
+  padding: 44px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow-y: auto;
+}
+
+.modal-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.modal-id {
+  font-size: var(--font-size-sm);
+  letter-spacing: 0.1em;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.modal-category {
+  font-size: var(--font-size-sm);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.modal-year {
+  font-size: var(--font-size-sm);
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.modal-title {
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+}
+
+.modal-description {
+  font-size: var(--font-size-sm);
+  color: #555;
+  line-height: 1.7;
+}
+
+.modal-credits {
+  font-size: var(--font-size-sm);
+  color: var(--color-muted);
+  line-height: 1.8;
+  white-space: pre-line;
+  margin-top: auto;
+}
+
+.modal-project-nav {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-rule);
+}
+
+.modal-prev-project,
+.modal-next-project {
+  font-size: var(--font-size-sm);
+  letter-spacing: 0.06em;
+  color: var(--color-muted);
+  transition: color var(--transition);
+}
+
+.modal-prev-project:hover,
+.modal-next-project:hover {
+  color: var(--color-fg);
+}
+
+.modal-prev-project:disabled,
+.modal-next-project:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+/* ─── Mobile ─────────────────────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  /* header: show hamburger, hide filter nav inline */
+  .filter-nav {
+    display: none;
+    position: absolute;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-rule);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 12px 20px;
+    gap: 12px;
+    z-index: 99;
+  }
+
+  .filter-nav.open {
+    display: flex;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  /* grid: 2 columns */
+  .project-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* modal: stack vertically */
+  .modal-inner {
+    flex-direction: column;
+  }
+
+  .modal-image-wrap {
+    flex: 0 0 55vh;
+  }
+
+  .modal-info {
+    width: 100%;
+    flex: 1;
+    padding: 16px 16px 20px;
+    gap: 14px;
+  }
+
+  .modal-close {
+    top: 12px;
+    right: 12px;
+  }
+}
+
+/* ─── Reduced Motion ─────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

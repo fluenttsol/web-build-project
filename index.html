@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="/" class="site-name">Portfolio</a>
+    <nav class="filter-nav" id="filter-nav" aria-label="Filter by category">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="fashion">Fashion</button>
+      <button class="filter-btn" data-filter="editorial">Editorial</button>
+      <button class="filter-btn" data-filter="portrait">Portrait</button>
+    </nav>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main id="main-canvas">
+    <div class="project-grid" id="project-grid" role="list">
+      <!-- Rendered by main.js -->
+    </div>
+  </main>
+
+  <!-- Numbered index strip -->
+  <nav class="index-strip" id="index-strip" aria-label="Project index">
+    <!-- Rendered by main.js -->
+  </nav>
+
+  <!-- Modal -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Project detail">
+    <button class="modal-close" id="modal-close" aria-label="Close">×</button>
+
+    <div class="modal-inner">
+      <div class="modal-image-wrap">
+        <img class="modal-image" id="modal-image" src="" alt="" loading="lazy">
+        <button class="modal-prev" id="modal-prev" aria-label="Previous image">←</button>
+        <button class="modal-next" id="modal-next" aria-label="Next image">→</button>
+        <div class="modal-image-counter" id="modal-image-counter" aria-live="polite"></div>
+      </div>
+
+      <aside class="modal-info">
+        <div class="modal-meta">
+          <span class="modal-id" id="modal-id"></span>
+          <span class="modal-category" id="modal-category"></span>
+          <span class="modal-year" id="modal-year"></span>
+        </div>
+        <h2 class="modal-title" id="modal-title"></h2>
+        <p class="modal-description" id="modal-description"></p>
+        <p class="modal-credits" id="modal-credits"></p>
+        <nav class="modal-project-nav" aria-label="Navigate projects">
+          <button class="modal-prev-project" id="modal-prev-project" aria-label="Previous project">← Prev</button>
+          <button class="modal-next-project" id="modal-next-project" aria-label="Next project">Next →</button>
+        </nav>
+      </aside>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-overlay"></div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

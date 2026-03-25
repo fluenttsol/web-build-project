@@ -1,0 +1,62 @@
+[
+  {
+    "id": "001",
+    "slug": "untitled-i",
+    "title": "Untitled I",
+    "category": "fashion",
+    "year": 2025,
+    "displayWidth": "32vw",
+    "displayHeight": 0.85,
+    "images": ["001-cover.jpg", "001-detail-1.jpg", "001-detail-2.jpg"],
+    "credits": "Photography: —\nStyling: —",
+    "description": "An exploration of negative space and structured silhouette. Shot on medium format, natural light."
+  },
+  {
+    "id": "002",
+    "slug": "still-life-series",
+    "title": "Still Life Series",
+    "category": "editorial",
+    "year": 2025,
+    "displayWidth": "46vw",
+    "displayHeight": 0.65,
+    "images": ["002-cover.jpg", "002-detail-1.jpg"],
+    "credits": "Photography: —\nArt direction: —",
+    "description": "Objects removed from context. The ordinary made strange through deliberate framing and light."
+  },
+  {
+    "id": "003",
+    "slug": "portrait-study",
+    "title": "Portrait Study",
+    "category": "portrait",
+    "year": 2024,
+    "displayWidth": "28vw",
+    "displayHeight": 1.0,
+    "images": ["003-cover.jpg"],
+    "credits": "Photography: —",
+    "description": "A quiet series. Faces rendered without performance."
+  },
+  {
+    "id": "004",
+    "slug": "surface-texture",
+    "title": "Surface / Texture",
+    "category": "editorial",
+    "year": 2024,
+    "displayWidth": "40vw",
+    "displayHeight": 0.75,
+    "images": ["004-cover.jpg", "004-detail-1.jpg"],
+    "credits": "Photography: —\nProduction: —",
+    "description": "Material study — skin, fabric, stone. Close-up work at the edge of abstraction."
+  },
+  {
+    "id": "005",
+    "slug": "archive-2023",
+    "title": "Archive 2023",
+    "category": "fashion",
+    "year": 2023,
+    "displayWidth": "36vw",
+    "displayHeight": 0.90,
+    "images": ["005-cover.jpg", "005-detail-1.jpg", "005-detail-2.jpg"],
+    "credits": "Photography: —\nStyling: —\nHair & Make-up: —",
+    "description": "Selected work from 2023. Mixed commissions and personal projects."
+  }
+]

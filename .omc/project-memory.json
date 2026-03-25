@@ -31,21 +31,63 @@
   "directoryMap": {},
   "hotPaths": [
     {
+      "path": "style.css",
+      "accessCount": 29,
+      "lastAccessed": 1774436128942,
+      "type": "file"
+    },
+    {
+      "path": "main.js",
+      "accessCount": 14,
+      "lastAccessed": 1774436130235,
+      "type": "file"
+    },
+    {
+      "path": "index.html",
+      "accessCount": 10,
+      "lastAccessed": 1774436046334,
+      "type": "file"
+    },
+    {
+      "path": "projects.json",
+      "accessCount": 6,
+      "lastAccessed": 1774434755155,
+      "type": "file"
+    },
+    {
+      "path": "",
+      "accessCount": 5,
+      "lastAccessed": 1774433157601,
+      "type": "directory"
+    },
+    {
       "path": "DEVELOPMENT_PLAN.md",
-      "accessCount": 2,
-      "lastAccessed": 1774429771923,
+      "accessCount": 4,
+      "lastAccessed": 1774433157248,
+      "type": "file"
+    },
+    {
+      "path": "CLAUDE.md",
+      "accessCount": 3,
+      "lastAccessed": 1774432853001,
       "type": "file"
     },
     {
       "path": "PLAN.md",
-      "accessCount": 1,
-      "lastAccessed": 1774429698691,
+      "accessCount": 2,
+      "lastAccessed": 1774430854949,
       "type": "file"
     },
     {
       "path": "CLAUDE_TEAM_PROMPT.md",
+      "accessCount": 2,
+      "lastAccessed": 1774430855542,
+      "type": "file"
+    },
+    {
+      "path": "README.md",
       "accessCount": 1,
-      "lastAccessed": 1774429699501,
+      "lastAccessed": 1774430854570,
       "type": "file"
     }
   ],
